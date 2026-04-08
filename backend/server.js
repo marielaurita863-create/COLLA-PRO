@@ -3,30 +3,33 @@ import cors from 'cors';
 import dotenv from 'dotenv';
 import connection from './config/db.js';
 import authRoutes from './routes/authRoutes.js';
+import projetRoutes from './routes/projetRoutes.js';
+import taskRoutes from './routes/taskRoutes.js';
 
 dotenv.config();
-const app= express();
+const app = express();
 
 // middlewares
 app.use(express.json());
-app.use(cors());
+app.use(cors({
+origin: "http://localhost:5173",
+credentials: true
+}));
 
 //route de base
 app.get('/',(req, res) => {
     res.send({message: "API backend MERN operationnelle."});
 });
-app.use("/api/auth", authRoutes);
+app.use('/api/auth', authRoutes);
+app.use('/api/projets', projetRoutes);
+app.use('/api/tasks', taskRoutes);
 
 //connexion mongoDB
 connection();
 
 //lancer le serveur
-const port = process.env.port || 5000;
-app.listen(port, () => {
-    console.log(` 🤯 serveur backend sur le port ${port}`);
-    console.log(`🤗 acceder a http://localhost:${port}`);
+const PORT = process.env.PORT || 5000;
+app.listen(PORT, () => {
+    console.log(` 🤯 serveur backend sur le port ${PORT}`);
+    console.log(`🤗 acceder a http://localhost:${PORT}`);
 })
-
-
-
-

@@ -30,7 +30,7 @@ const login = async (email, password) => {
     }).then(response => {
         if (!response.ok) {
             return response.json().then(error => {
-                throw new Error(error.messsage || "Echec lors de la connexion");
+                throw new Error(error.message || "Echec lors de la connexion");
             }).catch(() => {
                 //  si ce n'est pas du JSON envoyer le message brut
                 throw new Error(`Echec lors de la connexion (${response.status})`);

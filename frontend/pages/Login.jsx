@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate, Link } from 'react-router-dom';
-import authService from "../services/authService";
+import {useAuth} from "../hooks/useAuth";
 
 export default function Login() {
     const [email, setEmail] = useState('');
@@ -8,20 +8,28 @@ export default function Login() {
     const [error, setError] = useState('');
     const navigate = useNavigate();
 
+    const {login, isAuthenticated} = useAuth();
+
     const handleLogin = async (e) => {
         e.preventDefault();
         setError('');
 
         try {
             // connecter l'user
-            const data = await authService.login(email, password);
+            await login(email, password);
 
             // si connection reussi, rediriger vers tableau de bord
-            navigate('/dashboard');
+            navigate('/dashboard', {replace: true});
         } catch (error) {
             setError(error.message || "Erreur lors de la connexion Login.jsx");
         }
     };
+
+    useEffect(() =>{
+        if(isAuthenticated){
+            navigate('/dashboard', {replace: true});
+        }
+    }, [isAuthenticated]);
 
     return (
         <div className="container-lg min-h-screen bg-white flex items-center justify-center px-4">
@@ -54,4 +62,4 @@ export default function Login() {
         </div>
     )
 
-}
+};

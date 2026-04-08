@@ -27,11 +27,45 @@ export const AuthProvider = ({ children }) => {
 
     };
 
+    const login = async (email, password) => {
+        setLoading(true);
+        try {
+            const data = await authService.login(email, password);
+            setUser(data.user);
+            setLoading(false);
+
+            return data.user;
+        }catch (error) {
+            setLoading(false);
+            throw error;
+        }
+    }
+
+    const logout = () => {
+        authService.logout();
+        setUser(null);
+    }
+
+    const isAuthorized = (requiredRole) => {
+        if(!user) {
+            return false;
+        }
+
+        if(!requiredRole) {
+            return true;
+        }
+        return user.role === requiredRole;
+    }
+
     // L'objet qui sera partagé par le contexte
     const contextValue = {
         user,
         loading,
         register,
+        login,
+        logout,
+        isAuthorized,
+        isAuthenticated: !!user,
     };
 
     return (

@@ -5,23 +5,26 @@
 @theme {
   --color-green-100: #e9f7ea;
   --color-green-300: #9ed9a4;
-  --color-green-500: #43b14b; /* base */
+  --color-green-500: #43b14b;
+  /* base */
   --color-green-700: #2f7d34;
   --color-green-900: #1f4f22;
 
   --color-yellow-100: #fffde5;
   --color-yellow-300: #fff66b;
-  --color-yellow-500: #fff616; /* base */
+  --color-yellow-500: #fff616;
+  /* base */
   --color-yellow-700: #c7bf00;
   --color-yellow-900: #8f8800;
 
   --color-dark-100: #e6e8cc;
   --color-dark-300: #aeb4c0;
-  --color-dark-500: #354259; /* base */
+  --color-dark-500: #354259;
+  /* base */
   --color-dark-700: #232c3c;
   --color-dark-900: #141a25;
 
-  --color-write: #ffffff;
+  --color-white: #ffffff;
 
   /* STATUT */
   --color-danger-500: #ef4469;
@@ -29,12 +32,13 @@
   --color-warning-500: #f5a70b;
 
   /* mapping Semantique */
-  --color-bg: var(--color write);
-  --color-text: var(color-dark-500);
-  --color-text-muted: var(color-dark-300);
+  --color-bg: var(--color-white);
+  --color-text: var(--color-dark-500);
+  --color-text-muted: var(--color-dark-300);
 
   /* TAILLE DE POLICE */
-  --text-xs: 0.75rea;
+  --text-xs: 0.75rem;
+  --text-xxs: 0.6rem;
   --text-sm: 0.875rem;
   --text-base: 1rem;
   --text-lg: 1.125rem;
@@ -42,7 +46,7 @@
 
   /* POLICE DE TEXTE */
   --font-sans: "Inter", system-ui, sans-serif;
-  --font-heading: "popping," sans serif;
+  --font-heading: "Poppins", sans-serif;
 }
 
 @layer base {
@@ -54,28 +58,75 @@
     @apply bg-bg text-text font-sans;
   }
 }
+
 @layer components {
+  .form-group {
+    @apply flex flex-col gap-1.5 mb-4;
+  }
+
+  .form-label {
+    @apply text-sm font-medium text-dark-500;
+  }
+
+  .form-label-xs {
+    @apply text-xs font-semibold text-dark-500;
+  }
+
   .form-input,
   .form-select,
   .form-textarea {
-    @apply bg-white text-text border border-dark-500 rounded-lg px-4 py-3 text-base transition
-            focus:outline-none focus:ring-2 focus:ring-green-300 focus:border-green-300;
+    @apply bg-white text-text border border-dark-500 rounded-lg px-4 py-3 text-base transition focus:outline-none focus:ring-2 focus:ring-green-300 focus:border-green-300;
   }
-.btn {
-@apply inline-flex items-center justify-center gap-2 text-center;
-@apply px-4 py-3 rounded-lg font-medium transition;
-}
 
-.btn-green {
-@apply bg-green-600 hover:bg-green-400 text-white font-bold;
-@apply transition duration-200;
-}
+  .form-field-xs {
+    @apply px-2 py-1 text-xs;
+  }
 
-.error-message {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 text-center;
+    @apply px-4 py-3 rounded-full font-medium transition;
+  }
+
+  .btn-green {
+    @apply bg-green-600 hover:bg-green-400 text-white font-bold;
+    @apply transition duration-200;
+  }
+
+  .btn-xs {
+    @apply px-3 py-1 text-xs;
+  }
+
+  .btn-xxs {
+    @apply px-3 py-1 text-xxs;
+  }
+
+  .btn-yellow {
+    @apply bg-yellow-400 hover:bg-yellow-500 text-white font-bold;
+    @apply transition duration-200;
+  }
+
+  .btn-red {
+    @apply bg-red-600 hover:bg-red-400 text-white font-bold;
+    @apply transition duration-200;
+  }
+
+  .error-message {
     @apply bg-red-400/50 text-red-800 p-4 rounded-lg mb-6 animate-pulse;
-}
+  }
 
-.success-message {
+  .success-message {
     @apply bg-green-400/50 text-green-800 p-4 rounded-lg mb-6 animate-pulse;
-}
+  }
+
+  .card {
+    @apply bg-white border border-dark-100 rounded-lg p-5 mb-3;
+  }
+
+  .card-title {
+    @apply font-heading text-lg mb-3;
+  }
+
+  .card-muted {
+    @apply text-sm text-text-muted;
+  }
 }

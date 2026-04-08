@@ -28,7 +28,7 @@ const registerUser = async (req, res) => {
 
         // reponse en cas de succès
         res.status(201).json({
-            token: generateToken(user._id),
+            token: generateToken(user._id, user.role),
             user: {
                 _id: user._id,
                 name: user.name,
@@ -49,17 +49,17 @@ const loginUser = async (req, res) => {
         // recuperer l'utilisateur qui correspond a l'adresse email
         const user = await User.findOne({email});
         if(!user) {
-            return res.status(400).json({message: "Identifiants invalides"});
+            return res.status(400).json({message: "recherche user"});
         }
 
         // comparaison de mot de passe au formulaire et de la base de donnees
         const isMatch = await bcrypt.compare(password, user.password);
         if(!isMatch) {
-             return res.status(400).json({message: "Identifiants invalides"});
+            return res.status(400).json({message: "mot de passe incorrect"});
         }
 
         res.json({
-            token: generateToken(user._id),
+            token: generateToken(user._id, user.role),
             user: {
                 _id: user._id,
                 name: user.name,
